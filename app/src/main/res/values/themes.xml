@@ -1,0 +1,19 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- SplashActivity theme -->
+    <style name="Theme.SmartPrinter.Splash" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/splashBg</item>
+    </style>
+
+    <!-- Temporary MainActivity launch theme (transparent) -->
+    <style name="Theme.SmartPrinter.MainLaunch" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowDisablePreview">true</item>
+    </style>
+
+    <!-- Normal MainActivity theme -->
+    <style name="Theme.SmartPrinter" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/white</item> <!-- match main content -->
+    </style>
+
+
+</resources>

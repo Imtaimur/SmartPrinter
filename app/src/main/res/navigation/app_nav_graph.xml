@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/app_nav_graph"
+    app:startDestination="@id/onBoardingFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.smartprinter.ui.homeFragment.homeFragment"
+        android:label="fragment_home"
+        tools:layout="@layout/fragment_home" >
+        <action
+            android:id="@+id/action_homeFragment_to_scanFragment"
+            app:destination="@id/scanFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_printersFragment"
+            app:destination="@id/printersFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/onBoardingFragment"
+        android:name="com.example.smartprinter.ui.onBoarding.OnBoardingFragment"
+        android:label="fragment_on_boarding"
+        tools:layout="@layout/fragment_on_boarding" >
+        <action
+            android:id="@+id/action_onBoardingFragment_to_homeFragment"
+            app:destination="@id/homeFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/scanFragment"
+        android:name="com.example.smartprinter.ui.scan.ScanFragment"
+        android:label="fragment_scan"
+        tools:layout="@layout/fragment_scan" >
+        <action
+            android:id="@+id/action_scanFragment_to_printListsFragment"
+            app:destination="@id/printListsFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/printersFragment"
+        android:name="com.example.smartprinter.ui.connectPrinter.PrintersFragment"
+        android:label="PrintersFragment" />
+    <fragment
+        android:id="@+id/printListsFragment"
+        android:name="com.example.smartprinter.ui.printListFragment.PrintListsFragment"
+        android:label="fragment_print_lists"
+        tools:layout="@layout/fragment_print_lists" />
+</navigation>

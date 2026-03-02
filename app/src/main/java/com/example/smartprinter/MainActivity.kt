@@ -1,0 +1,84 @@
+package com.example.smartprinter
+
+import android.os.Bundle
+import android.view.View
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.navigation.NavGraph
+import androidx.navigation.fragment.NavHostFragment
+import com.example.smartprinter.data.localData.FirstLaunchPrefs
+import com.example.smartprinter.databinding.ActivityMainBinding
+import com.example.smartprinter.permissions.Permissions
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityMainBinding
+    private lateinit var firstLaunchPrefs: FirstLaunchPrefs
+    lateinit var permissions: Permissions
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+
+        firstLaunchPrefs = FirstLaunchPrefs(this)
+        permissions= Permissions(this)
+
+        showSplashThenContent()
+        setupNavigation()
+
+    }
+
+    private fun setupNavigation() {
+        val navHostFragment = supportFragmentManager
+            .findFragmentById(R.id.navHostFragment) as NavHostFragment
+
+        val navController = navHostFragment.navController
+
+        val navGraph: NavGraph = navController.navInflater.inflate(R.navigation.app_nav_graph)
+
+        val startDest = if (firstLaunchPrefs.isFirstLaunch()) {
+            R.id.onBoardingFragment
+        } else {
+            R.id.homeFragment
+        }
+
+        navGraph.setStartDestination(startDest)
+
+        navController.graph = navGraph
+
+
+    }
+
+    fun requestPermissions() {
+        permissions.checkAndRequestPerm()
+    }
+
+    private fun showSplashThenContent() {
+
+        binding.splashScreen.visibility = View.VISIBLE
+        binding.navHostFragment.visibility = View.GONE
+
+        binding.root.postDelayed({
+
+            binding.splashScreen.animate()
+                .alpha(0f)
+                .setDuration(400)
+                .withEndAction {
+                    binding.splashScreen.visibility = View.GONE
+                    binding.navHostFragment.alpha = 0f
+                    binding.navHostFragment.visibility = View.VISIBLE
+                    binding.navHostFragment.animate().alpha(1f).setDuration(400).start()
+                }
+                .start()
+
+        }, 2000)
+    }
+
+}
