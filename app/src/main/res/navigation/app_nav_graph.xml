@@ -16,6 +16,12 @@
         <action
             android:id="@+id/action_homeFragment_to_printersFragment"
             app:destination="@id/printersFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_printListsFragment"
+            app:destination="@id/printListsFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_printDocumentFragment"
+            app:destination="@id/printDocumentFragment" />
     </fragment>
     <fragment
         android:id="@+id/onBoardingFragment"
@@ -43,5 +49,23 @@
         android:id="@+id/printListsFragment"
         android:name="com.example.smartprinter.ui.printListFragment.PrintListsFragment"
         android:label="fragment_print_lists"
-        tools:layout="@layout/fragment_print_lists" />
+        tools:layout="@layout/fragment_print_lists" >
+        <action
+            android:id="@+id/action_printListsFragment_to_imageEditingFragment"
+            app:destination="@id/imageEditingFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/imageEditingFragment"
+        android:name="com.example.smartprinter.ui.editImage.ImageEditingFragment"
+        android:label="ImageEditingFragment" >
+        <argument
+            android:name="image_path"
+            app:argType="string"
+            app:nullable="true" />
+    </fragment>
+    <fragment
+        android:id="@+id/printDocumentFragment"
+        android:name="com.example.smartprinter.ui.printDocsFragment.PrintDocumentFragment"
+        android:label="fragment_print_document"
+        tools:layout="@layout/fragment_print_document" />
 </navigation>

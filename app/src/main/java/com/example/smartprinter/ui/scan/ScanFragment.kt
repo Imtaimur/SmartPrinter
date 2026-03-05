@@ -13,6 +13,8 @@ import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.activityViewModels
+import androidx.navigation.NavOptions
+import androidx.navigation.fragment.findNavController
 import com.example.smartprinter.R
 import com.example.smartprinter.databinding.FragmentScanBinding
 import com.example.smartprinter.ui.viewModel.ScanViewModel
@@ -44,6 +46,15 @@ class ScanFragment : Fragment() {
         binding.captureImage.setOnClickListener {
             captureImage()
 
+
+        }
+        binding.previewView.setOnClickListener {
+
+            goToPrintList()
+
+        }
+        binding.doneBtn.setOnClickListener {
+            goToPrintList()
 
         }
 
@@ -94,9 +105,8 @@ class ScanFragment : Fragment() {
                     binding.imagePreview.setImageURI(
                         android.net.Uri.fromFile(file)
                     )
-                    requireActivity().runOnUiThread {
-                        binding.imagePreview.visibility = View.VISIBLE
-                    }
+                    binding.imagePreview.visibility = View.VISIBLE
+                    binding.doneBtn.visibility = View.VISIBLE
                 }
 
                 override fun onError(exception: ImageCaptureException) {
@@ -109,5 +119,18 @@ class ScanFragment : Fragment() {
 
 
     }
+
+    fun goToPrintList() {
+        val navOptions = NavOptions.Builder()
+            .setPopUpTo(R.id.scanFragment, true)
+            .build()
+
+        findNavController().navigate(
+            R.id.action_scanFragment_to_printListsFragment,
+            null,
+            navOptions
+        )
+    }
+
 
 }
