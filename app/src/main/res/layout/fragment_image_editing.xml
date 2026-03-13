@@ -27,16 +27,19 @@
                 android:layout_width="30dp"
                 android:layout_height="30dp"
                 android:clickable="true"
-
                 android:focusable="true"
+
+                android:src="@drawable/arrow_left"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <TextView
+
                 android:id="@+id/toolbarTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
                 android:text="Edit Image"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/backIcon"
@@ -47,7 +50,8 @@
                 android:id="@+id/saveButtons"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:drawableStart="@mipmap/ic_launcher"
+                android:drawableStart="@drawable/small_print_icon"
+                android:drawablePadding="8dp"
                 android:gravity="center"
                 android:text="Done"
                 app:layout_constraintBottom_toBottomOf="parent"
@@ -68,10 +72,10 @@
         app:layout_constraintTop_toBottomOf="@+id/mainToolbar" />
 
     <SeekBar
-        android:visibility="gone"
         android:id="@+id/brightnessSeekbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="@+id/editingImage" />
 
 
@@ -94,11 +98,13 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:padding="5dp">
 
             <ImageView
-                android:layout_width="50dp"
-                android:layout_height="50dp" />
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:src="@drawable/rotate" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -116,11 +122,13 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:padding="5dp">
 
             <ImageView
-                android:layout_width="50dp"
-                android:layout_height="50dp"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:src="@drawable/flip"
 
                 />
 
@@ -140,11 +148,13 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:padding="5dp">
 
             <ImageView
-                android:layout_width="50dp"
-                android:layout_height="50dp"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:src="@drawable/brightness"
 
                 />
 

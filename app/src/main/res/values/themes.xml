@@ -16,4 +16,10 @@
     </style>
 
 
+    <style name="smallText" parent="TextAppearance.AppCompat.Small">
+
+        <item name="android:textColor">@android:color/black</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">normal</item>
+    </style>
 </resources>

@@ -3,4 +3,15 @@
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="smart_printer"><b>Smart</b>Printer</string>
+    <string name="take_photo">Take Photo</string>
+    <string name="choose_from_gallery">Choose from Gallery</string>
+    <string name="cancel">Cancel</string>
+    <string name="select_image_for">Select image for %1$s</string>
+    <string name="_3x4">3x4</string>
+    <string name="_5x3">5x3</string>
+    <string name="_4x5">4x5</string>
+    <string name="_6x4">6x4</string>
+    <string name="_5x6">5x6</string>
+    <string name="_7x8">7x8</string>
+    <string name="_8x6">8x6</string>
 </resources>

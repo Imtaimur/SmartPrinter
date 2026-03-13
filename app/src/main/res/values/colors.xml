@@ -3,4 +3,7 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="splashBg">#1B0F55</color>
+    <color name="textColor">#007EF9</color>
+    <color name="transparent">#00FFFFFF </color>
+    <color name="ad_btn_color">#007EF9 </color>
 </resources>

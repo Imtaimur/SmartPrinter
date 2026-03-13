@@ -11,7 +11,7 @@
         android:id="@+id/mainToolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        app:contentInsetEnd="0dp"
+        app:contentInsetEnd="12dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -27,6 +27,7 @@
                 android:layout_width="30dp"
                 android:layout_height="30dp"
                 android:clickable="true"
+                android:src="@drawable/arrow_left"
 
                 android:focusable="true"
                 app:layout_constraintBottom_toBottomOf="parent"
@@ -46,9 +47,12 @@
                 android:id="@+id/printImages"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:drawableStart="@mipmap/ic_launcher"
+                android:drawableStart="@drawable/small_print_icon"
                 android:gravity="center"
                 android:text="Print"
+                android:drawablePadding="8dp"
+                android:textStyle="bold"
+                android:textColor="@color/textColor"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />

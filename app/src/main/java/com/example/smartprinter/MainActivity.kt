@@ -7,8 +7,13 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleObserver
+import androidx.lifecycle.OnLifecycleEvent
+import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.navigation.NavGraph
 import androidx.navigation.fragment.NavHostFragment
+import com.example.smartprinter.ads.AdManager
 import com.example.smartprinter.data.localData.FirstLaunchPrefs
 import com.example.smartprinter.databinding.ActivityMainBinding
 import com.example.smartprinter.permissions.Permissions
@@ -18,9 +23,28 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var firstLaunchPrefs: FirstLaunchPrefs
     lateinit var permissions: Permissions
+    private var isAppInForeground = true
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        ProcessLifecycleOwner.get().lifecycle.addObserver(object : LifecycleObserver {
+
+            @OnLifecycleEvent(Lifecycle.Event.ON_START)
+            fun onEnterForeground() {
+                // App just came from background
+                if (!isAppInForeground) {
+                    isAppInForeground = true
+                    AdManager.showAppOpenWhenReady(this@MainActivity)
+                }
+            }
+
+            @OnLifecycleEvent(Lifecycle.Event.ON_STOP)
+            fun onEnterBackground() {
+                // App went to background
+                isAppInForeground = false
+            }
+        })
 
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -28,7 +52,7 @@ class MainActivity : AppCompatActivity() {
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
 
         firstLaunchPrefs = FirstLaunchPrefs(this)
-        permissions= Permissions(this)
+        permissions = Permissions(this)
 
         showSplashThenContent()
         setupNavigation()
@@ -56,6 +80,7 @@ class MainActivity : AppCompatActivity() {
 
     }
 
+
     fun requestPermissions() {
         permissions.checkAndRequestPerm()
     }
@@ -75,10 +100,21 @@ class MainActivity : AppCompatActivity() {
                     binding.navHostFragment.alpha = 0f
                     binding.navHostFragment.visibility = View.VISIBLE
                     binding.navHostFragment.animate().alpha(1f).setDuration(400).start()
+
+                    AdManager.showAppOpenWhenReady(this)
                 }
                 .start()
 
-        }, 2000)
+        }, 5000)
     }
 
+    override fun onResume() {
+        super.onResume()
+
+    }
+
+    override fun onPause() {
+        super.onPause()
+        // Mark that the app may go to background
+    }
 }

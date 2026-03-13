@@ -10,7 +10,9 @@ import android.view.ViewGroup
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import androidx.print.PrintHelper
+import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.example.smartprinter.R
 import com.example.smartprinter.data.localData.PrintListData
 import com.example.smartprinter.databinding.FragmentPrintListsBinding
@@ -58,11 +60,9 @@ class PrintListsFragment : Fragment() {
 
         }
 
-
-        viewModel.image.observe(viewLifecycleOwner) {
-            adapters.differ.submitList(it.toList() as List<PrintListData?>?)
+        viewModel.image.observe(viewLifecycleOwner) { list ->
+            adapters.setItems(list.filterNotNull())
         }
-
 
         adapters.onDelete = { it ->
 
@@ -79,9 +79,48 @@ class PrintListsFragment : Fragment() {
             }
         }
 
-        adapters.onArrange = {
 
+        val itemTouchHelperCallback = object : ItemTouchHelper.SimpleCallback(
+            ItemTouchHelper.UP or ItemTouchHelper.DOWN,
+            0
+        ) {
+            override fun onMove(
+                recyclerView: RecyclerView,
+                viewHolder: RecyclerView.ViewHolder,
+                target: RecyclerView.ViewHolder
+            ): Boolean {
+                val from = viewHolder.bindingAdapterPosition
+                val to = target.bindingAdapterPosition
 
+                if (from == RecyclerView.NO_POSITION || to == RecyclerView.NO_POSITION) return false
+
+                // Update ViewModel list
+                viewModel.reorderImages(from, to)
+
+                // Move item in adapter
+                adapters.moveItem(from, to)
+
+                return true
+            }
+
+            override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) {}
+            override fun onSelectedChanged(viewHolder: RecyclerView.ViewHolder?, actionState: Int) {
+                super.onSelectedChanged(viewHolder, actionState)
+                if (actionState == ItemTouchHelper.ACTION_STATE_DRAG) {
+                    viewHolder?.itemView?.alpha = 0.75f
+                    viewHolder?.itemView?.elevation = 8f
+                } else {
+                    viewHolder?.itemView?.alpha = 1f
+                    viewHolder?.itemView?.elevation = 0f
+                }
+            }
+
+            override fun isLongPressDragEnabled(): Boolean = true
+        }
+
+        ItemTouchHelper(itemTouchHelperCallback).apply {
+            attachToRecyclerView(binding.printListRv)
+            adapters.itemTouchHelper = this
         }
     }
     fun printAllItemsMultiPage(items: List<PrintListData>) {

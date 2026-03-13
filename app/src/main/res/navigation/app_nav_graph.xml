@@ -9,25 +9,41 @@
         android:id="@+id/homeFragment"
         android:name="com.example.smartprinter.ui.homeFragment.homeFragment"
         android:label="fragment_home"
-        tools:layout="@layout/fragment_home" >
+        tools:layout="@layout/fragment_home">
         <action
             android:id="@+id/action_homeFragment_to_scanFragment"
-            app:destination="@id/scanFragment" />
+            app:destination="@id/scanFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:popExitAnim="@anim/slide_out_left" />
         <action
             android:id="@+id/action_homeFragment_to_printersFragment"
-            app:destination="@id/printersFragment" />
+            app:destination="@id/printersFragment"
+            app:enterAnim="@anim/slide_out_bottom"
+            app:exitAnim="@anim/slide_in_bottom"
+            app:popExitAnim="@anim/slide_in_bottom" />
         <action
             android:id="@+id/action_homeFragment_to_printListsFragment"
             app:destination="@id/printListsFragment" />
         <action
             android:id="@+id/action_homeFragment_to_printDocumentFragment"
-            app:destination="@id/printDocumentFragment" />
+            app:destination="@id/printDocumentFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_right"
+            app:popExitAnim="@anim/slide_out_right" />
+        <action
+            android:id="@+id/action_homeFragment_to_passportFragment"
+            app:destination="@id/passportFragment"
+            app:enterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_left" />
+        <action
+            android:id="@+id/action_homeFragment_to_quizFragment"
+            app:destination="@id/quizFragment" />
     </fragment>
     <fragment
         android:id="@+id/onBoardingFragment"
         android:name="com.example.smartprinter.ui.onBoarding.OnBoardingFragment"
         android:label="fragment_on_boarding"
-        tools:layout="@layout/fragment_on_boarding" >
+        tools:layout="@layout/fragment_on_boarding">
         <action
             android:id="@+id/action_onBoardingFragment_to_homeFragment"
             app:destination="@id/homeFragment" />
@@ -36,7 +52,7 @@
         android:id="@+id/scanFragment"
         android:name="com.example.smartprinter.ui.scan.ScanFragment"
         android:label="fragment_scan"
-        tools:layout="@layout/fragment_scan" >
+        tools:layout="@layout/fragment_scan">
         <action
             android:id="@+id/action_scanFragment_to_printListsFragment"
             app:destination="@id/printListsFragment" />
@@ -49,7 +65,7 @@
         android:id="@+id/printListsFragment"
         android:name="com.example.smartprinter.ui.printListFragment.PrintListsFragment"
         android:label="fragment_print_lists"
-        tools:layout="@layout/fragment_print_lists" >
+        tools:layout="@layout/fragment_print_lists">
         <action
             android:id="@+id/action_printListsFragment_to_imageEditingFragment"
             app:destination="@id/imageEditingFragment" />
@@ -57,7 +73,7 @@
     <fragment
         android:id="@+id/imageEditingFragment"
         android:name="com.example.smartprinter.ui.editImage.ImageEditingFragment"
-        android:label="ImageEditingFragment" >
+        android:label="ImageEditingFragment">
         <argument
             android:name="image_path"
             app:argType="string"
@@ -68,4 +84,40 @@
         android:name="com.example.smartprinter.ui.printDocsFragment.PrintDocumentFragment"
         android:label="fragment_print_document"
         tools:layout="@layout/fragment_print_document" />
+    <fragment
+        android:id="@+id/passportFragment"
+        android:name="com.example.smartprinter.ui.passportFragment.PassportFragment"
+        android:label="fragment_passport"
+        tools:layout="@layout/fragment_passport">
+        <action
+            android:id="@+id/action_passportFragment_to_cropFragment"
+            app:destination="@id/cropFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/cropFragment"
+        android:name="com.example.smartprinter.ui.cropFragment.CropFragment"
+        android:label="fragment_crop"
+        tools:layout="@layout/fragment_crop">
+        <action
+            android:id="@+id/action_cropFragment_to_passportPhotosFragment"
+            app:destination="@id/passportPhotosFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/passportPhotosFragment"
+        android:name="com.example.smartprinter.ui.pasportImageFragment.passportPhotosFragment"
+        android:label="fragment_passport_photos"
+        tools:layout="@layout/fragment_passport_photos">
+        <action
+            android:id="@+id/action_passportPhotosFragment_to_passImagePreviewFragment"
+            app:destination="@id/passImagePreviewFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/passImagePreviewFragment"
+        android:name="com.example.smartprinter.ui.passportImagePreview.PassImagePreviewFragment"
+        android:label="fragment_pass_image_preview"
+        tools:layout="@layout/fragment_pass_image_preview" />
+    <fragment
+        android:id="@+id/quizFragment"
+        android:name="com.example.smartprinter.ui.quiz.QuizFragment"
+        android:label="QuizFragment" />
 </navigation>
